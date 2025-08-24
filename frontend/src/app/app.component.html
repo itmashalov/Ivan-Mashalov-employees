@@ -1,0 +1,35 @@
+<div style="max-width: 900px; margin: 2rem auto; font-family: system-ui, sans-serif;">
+  <h1>Employees Pair — Longest Collaboration</h1>
+  <p>Upload a CSV file with columns: <code>EmpID, ProjectID, DateFrom, DateTo</code>.</p>
+  <input type="file" accept=".csv" (change)="onFileSelected($event)">
+  <p *ngIf="uploading()">Uploading & calculating…</p>
+  <p *ngIf="error()" style="color: #b00020;">{{ error() }}</p>
+  <section *ngIf="result() as r" style="margin-top: 1rem;">
+    <h2>Top Pair</h2>
+    <div style="padding: 0.75rem; border: 1px solid #ddd; border-radius: 8px;">
+      <strong>Employee #1:</strong> {{ r.emp1 }} |
+      <strong>Employee #2:</strong> {{ r.emp2 }} |
+      <strong>Total days together:</strong> {{ r.totalDays }}
+    </div>
+    <h3 style="margin-top: 1rem;">All common projects for this pair</h3>
+    <table *ngIf="r.details?.length" style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="text-align:left; border-bottom:1px solid #ccc; padding: 8px;">Employee ID #1</th>
+          <th style="text-align:left; border-bottom:1px solid #ccc; padding: 8px;">Employee ID #2</th>
+          <th style="text-align:left; border-bottom:1px solid #ccc; padding: 8px;">Project ID</th>
+          <th style="text-align:left; border-bottom:1px solid #ccc; padding: 8px;">Days worked</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of r.details">
+          <td style="padding: 8px;">{{ row.emp1 }}</td>
+          <td style="padding: 8px;">{{ row.emp2 }}</td>
+          <td style="padding: 8px;">{{ row.projectId }}</td>
+          <td style="padding: 8px;">{{ row.days }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="!r.details?.length">No common projects found for this pair.</p>
+  </section>
+</div>
